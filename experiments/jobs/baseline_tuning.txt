@@ -1,0 +1,62 @@
+# Baseline tuning: width x dropout grids for SASRec and the looped model (tune_*) and for HSTU (htune_*). Picks the widths used in main.txt.
+# Format: run_name|train.py arguments. Run with: experiments/run_jobs.sh experiments/jobs/baseline_tuning.txt [parallel jobs per GPU]
+htune_beauty_d128_dr2_s1|--protocol strict --save-ckpt --dataset beauty --max-len 50 --arch hstu --n-layers 4 --heads 2 --d 128 --dropout 0.2 --seed 1
+htune_beauty_d128_dr2_s2|--protocol strict --save-ckpt --dataset beauty --max-len 50 --arch hstu --n-layers 4 --heads 2 --d 128 --dropout 0.2 --seed 2
+htune_beauty_d128_dr2_s3|--protocol strict --save-ckpt --dataset beauty --max-len 50 --arch hstu --n-layers 4 --heads 2 --d 128 --dropout 0.2 --seed 3
+htune_beauty_d128_dr5_s1|--protocol strict --save-ckpt --dataset beauty --max-len 50 --arch hstu --n-layers 4 --heads 2 --d 128 --dropout 0.5 --seed 1
+htune_beauty_d128_dr5_s2|--protocol strict --save-ckpt --dataset beauty --max-len 50 --arch hstu --n-layers 4 --heads 2 --d 128 --dropout 0.5 --seed 2
+htune_beauty_d128_dr5_s3|--protocol strict --save-ckpt --dataset beauty --max-len 50 --arch hstu --n-layers 4 --heads 2 --d 128 --dropout 0.5 --seed 3
+htune_beauty_d256_dr2_s1|--protocol strict --save-ckpt --dataset beauty --max-len 50 --arch hstu --n-layers 4 --heads 2 --d 256 --dropout 0.2 --seed 1
+htune_beauty_d256_dr2_s2|--protocol strict --save-ckpt --dataset beauty --max-len 50 --arch hstu --n-layers 4 --heads 2 --d 256 --dropout 0.2 --seed 2
+htune_beauty_d256_dr2_s3|--protocol strict --save-ckpt --dataset beauty --max-len 50 --arch hstu --n-layers 4 --heads 2 --d 256 --dropout 0.2 --seed 3
+htune_beauty_d256_dr5_s1|--protocol strict --save-ckpt --dataset beauty --max-len 50 --arch hstu --n-layers 4 --heads 2 --d 256 --dropout 0.5 --seed 1
+htune_beauty_d256_dr5_s2|--protocol strict --save-ckpt --dataset beauty --max-len 50 --arch hstu --n-layers 4 --heads 2 --d 256 --dropout 0.5 --seed 2
+htune_beauty_d256_dr5_s3|--protocol strict --save-ckpt --dataset beauty --max-len 50 --arch hstu --n-layers 4 --heads 2 --d 256 --dropout 0.5 --seed 3
+tune_beauty_loop1x4_d128_dr0.2_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --inject concat --train-loops poisson:4 --readout attn-final
+tune_beauty_loop1x4_d128_dr0.5_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 128 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --inject concat --train-loops poisson:4 --readout attn-final
+tune_beauty_loop1x4_d256_dr0.2_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --inject concat --train-loops poisson:4 --readout attn-final
+tune_beauty_loop1x4_d256_dr0.5_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --inject concat --train-loops poisson:4 --readout attn-final
+tune_beauty_loop1x4_d64_dr0.2_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 64 --heads 1 --dropout 0.2 --n-layers 1 --loops 4 --inject concat --train-loops poisson:4 --readout attn-final
+tune_beauty_loop1x4_d64_dr0.5_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 64 --heads 1 --dropout 0.5 --n-layers 1 --loops 4 --inject concat --train-loops poisson:4 --readout attn-final
+tune_beauty_loop2x2_d128_dr0.2_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 128 --heads 2 --dropout 0.2 --n-layers 2 --loops 2 --inject concat --train-loops poisson:2 --readout attn-final
+tune_beauty_loop2x2_d128_dr0.5_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 128 --heads 2 --dropout 0.5 --n-layers 2 --loops 2 --inject concat --train-loops poisson:2 --readout attn-final
+tune_beauty_loop2x2_d256_dr0.2_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.2 --n-layers 2 --loops 2 --inject concat --train-loops poisson:2 --readout attn-final
+tune_beauty_loop2x2_d256_dr0.5_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 2 --inject concat --train-loops poisson:2 --readout attn-final
+tune_beauty_loop2x2_d64_dr0.2_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 64 --heads 1 --dropout 0.2 --n-layers 2 --loops 2 --inject concat --train-loops poisson:2 --readout attn-final
+tune_beauty_loop2x2_d64_dr0.5_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 64 --heads 1 --dropout 0.5 --n-layers 2 --loops 2 --inject concat --train-loops poisson:2 --readout attn-final
+tune_beauty_sas2_d128_dr0.2_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 128 --heads 2 --dropout 0.2 --n-layers 2 --loops 1
+tune_beauty_sas2_d128_dr0.5_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 128 --heads 2 --dropout 0.5 --n-layers 2 --loops 1
+tune_beauty_sas2_d256_dr0.2_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.2 --n-layers 2 --loops 1
+tune_beauty_sas2_d256_dr0.5_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 1
+tune_beauty_sas2_d64_dr0.2_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 64 --heads 1 --dropout 0.2 --n-layers 2 --loops 1
+tune_beauty_sas2_d64_dr0.5_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 64 --heads 1 --dropout 0.5 --n-layers 2 --loops 1
+tune_beauty_sas4_d128_dr0.2_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 128 --heads 2 --dropout 0.2 --n-layers 4 --loops 1
+tune_beauty_sas4_d128_dr0.5_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 128 --heads 2 --dropout 0.5 --n-layers 4 --loops 1
+tune_beauty_sas4_d256_dr0.2_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.2 --n-layers 4 --loops 1
+tune_beauty_sas4_d256_dr0.5_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 4 --loops 1
+tune_beauty_sas4_d64_dr0.2_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 64 --heads 1 --dropout 0.2 --n-layers 4 --loops 1
+tune_beauty_sas4_d64_dr0.5_s1|--protocol strict --seed 1 --dataset beauty --max-len 50 --d 64 --heads 1 --dropout 0.5 --n-layers 4 --loops 1
+tune_ml1m_loop1x4_d128_dr0.2_s1|--protocol strict --seed 1 --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --inject concat --train-loops poisson:4 --readout attn-final
+tune_ml1m_loop1x4_d128_dr0.5_s1|--protocol strict --seed 1 --d 128 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --inject concat --train-loops poisson:4 --readout attn-final
+tune_ml1m_loop1x4_d256_dr0.2_s1|--protocol strict --seed 1 --d 256 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --inject concat --train-loops poisson:4 --readout attn-final
+tune_ml1m_loop1x4_d256_dr0.5_s1|--protocol strict --seed 1 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --inject concat --train-loops poisson:4 --readout attn-final
+tune_ml1m_loop1x4_d64_dr0.2_s1|--protocol strict --seed 1 --d 64 --heads 1 --dropout 0.2 --n-layers 1 --loops 4 --inject concat --train-loops poisson:4 --readout attn-final
+tune_ml1m_loop1x4_d64_dr0.5_s1|--protocol strict --seed 1 --d 64 --heads 1 --dropout 0.5 --n-layers 1 --loops 4 --inject concat --train-loops poisson:4 --readout attn-final
+tune_ml1m_loop2x2_d128_dr0.2_s1|--protocol strict --seed 1 --d 128 --heads 2 --dropout 0.2 --n-layers 2 --loops 2 --inject concat --train-loops poisson:2 --readout attn-final
+tune_ml1m_loop2x2_d128_dr0.5_s1|--protocol strict --seed 1 --d 128 --heads 2 --dropout 0.5 --n-layers 2 --loops 2 --inject concat --train-loops poisson:2 --readout attn-final
+tune_ml1m_loop2x2_d256_dr0.2_s1|--protocol strict --seed 1 --d 256 --heads 2 --dropout 0.2 --n-layers 2 --loops 2 --inject concat --train-loops poisson:2 --readout attn-final
+tune_ml1m_loop2x2_d256_dr0.5_s1|--protocol strict --seed 1 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 2 --inject concat --train-loops poisson:2 --readout attn-final
+tune_ml1m_loop2x2_d64_dr0.2_s1|--protocol strict --seed 1 --d 64 --heads 1 --dropout 0.2 --n-layers 2 --loops 2 --inject concat --train-loops poisson:2 --readout attn-final
+tune_ml1m_loop2x2_d64_dr0.5_s1|--protocol strict --seed 1 --d 64 --heads 1 --dropout 0.5 --n-layers 2 --loops 2 --inject concat --train-loops poisson:2 --readout attn-final
+tune_ml1m_sas2_d128_dr0.2_s1|--protocol strict --seed 1 --d 128 --heads 2 --dropout 0.2 --n-layers 2 --loops 1
+tune_ml1m_sas2_d128_dr0.5_s1|--protocol strict --seed 1 --d 128 --heads 2 --dropout 0.5 --n-layers 2 --loops 1
+tune_ml1m_sas2_d256_dr0.2_s1|--protocol strict --seed 1 --d 256 --heads 2 --dropout 0.2 --n-layers 2 --loops 1
+tune_ml1m_sas2_d256_dr0.5_s1|--protocol strict --seed 1 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 1
+tune_ml1m_sas2_d64_dr0.2_s1|--protocol strict --seed 1 --d 64 --heads 1 --dropout 0.2 --n-layers 2 --loops 1
+tune_ml1m_sas2_d64_dr0.5_s1|--protocol strict --seed 1 --d 64 --heads 1 --dropout 0.5 --n-layers 2 --loops 1
+tune_ml1m_sas4_d128_dr0.2_s1|--protocol strict --seed 1 --d 128 --heads 2 --dropout 0.2 --n-layers 4 --loops 1
+tune_ml1m_sas4_d128_dr0.5_s1|--protocol strict --seed 1 --d 128 --heads 2 --dropout 0.5 --n-layers 4 --loops 1
+tune_ml1m_sas4_d256_dr0.2_s1|--protocol strict --seed 1 --d 256 --heads 2 --dropout 0.2 --n-layers 4 --loops 1
+tune_ml1m_sas4_d256_dr0.5_s1|--protocol strict --seed 1 --d 256 --heads 2 --dropout 0.5 --n-layers 4 --loops 1
+tune_ml1m_sas4_d64_dr0.2_s1|--protocol strict --seed 1 --d 64 --heads 1 --dropout 0.2 --n-layers 4 --loops 1
+tune_ml1m_sas4_d64_dr0.5_s1|--protocol strict --seed 1 --d 64 --heads 1 --dropout 0.5 --n-layers 4 --loops 1

@@ -1,0 +1,11 @@
+# data is downloaded on first use; training output stays local
+/data/
+/runs/
+/logs/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.pt
+.ruff_cache/

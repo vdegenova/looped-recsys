@@ -1,0 +1,6 @@
+# Sanity check against the HSTU repo on MovieLens-1M (its protocol: last item held out, checkpoint chosen on test).
+# Format: run_name|train.py arguments. Run with: experiments/run_jobs.sh experiments/jobs/hstu_repo_check.txt [parallel jobs per GPU]
+hval_ml1m_hstu-large_s1|--protocol hstu --seed 1 --arch hstu --n-layers 8 --heads 2 --d 50 --dropout 0.2 --epochs 101
+hval_ml1m_hstu-notime_s1|--protocol hstu --seed 1 --arch hstu --no-time --n-layers 2 --heads 1 --d 50 --dropout 0.2 --epochs 101
+hval_ml1m_hstu_s1|--protocol hstu --seed 1 --arch hstu --n-layers 2 --heads 1 --d 50 --dropout 0.2 --epochs 101
+hval_ml1m_sasrec_s1|--protocol hstu --seed 1 --n-layers 2 --heads 1 --d 50 --dropout 0.2 --epochs 101

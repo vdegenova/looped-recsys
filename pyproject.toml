@@ -1,0 +1,30 @@
+[project]
+name = "lrec"
+version = "1.0.0"
+description = "Looped (weight-shared) transformers for sequential recommendation: SASRec, HSTU and looped variants."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Vinny DeGenova" }]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "torch>=2.5",
+]
+
+[dependency-groups]
+analysis = ["matplotlib>=3.9", "pillow>=10"]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.9.18,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501", "E701", "E702", "E731"]

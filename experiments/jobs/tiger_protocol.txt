@@ -1,0 +1,38 @@
+# TIGER's evaluation setup (history <= 20, trained on every window), to compare with published semantic-ID models. Table 1.
+# Format: run_name|train.py arguments. Run with: experiments/run_jobs.sh experiments/jobs/tiger_protocol.txt [parallel jobs per GPU]
+tp2_beauty_cn_s1|--protocol strict --dataset beauty --max-len 20 --train-windows --seed 1 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms
+tp2_beauty_cn_s2|--protocol strict --dataset beauty --max-len 20 --train-windows --seed 2 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms
+tp2_beauty_cn_s3|--protocol strict --dataset beauty --max-len 20 --train-windows --seed 3 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms
+tp2_beauty_hstu4_s1|--protocol strict --dataset beauty --max-len 20 --train-windows --seed 1 --save-ckpt --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4
+tp2_beauty_hstu4_s2|--protocol strict --dataset beauty --max-len 20 --train-windows --seed 2 --save-ckpt --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4
+tp2_beauty_hstu4_s3|--protocol strict --dataset beauty --max-len 20 --train-windows --seed 3 --save-ckpt --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4
+tp2_sports_cn_s1|--protocol strict --dataset sports --max-len 20 --train-windows --seed 1 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms
+tp2_sports_cn_s2|--protocol strict --dataset sports --max-len 20 --train-windows --seed 2 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms
+tp2_sports_cn_s3|--protocol strict --dataset sports --max-len 20 --train-windows --seed 3 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms
+tp2_sports_hstu4_s1|--protocol strict --dataset sports --max-len 20 --train-windows --seed 1 --save-ckpt --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4
+tp2_sports_hstu4_s2|--protocol strict --dataset sports --max-len 20 --train-windows --seed 2 --save-ckpt --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4
+tp2_sports_hstu4_s3|--protocol strict --dataset sports --max-len 20 --train-windows --seed 3 --save-ckpt --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4
+tp2_toys_cn_s1|--protocol strict --dataset toys --max-len 20 --train-windows --seed 1 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms
+tp2_toys_cn_s2|--protocol strict --dataset toys --max-len 20 --train-windows --seed 2 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms
+tp2_toys_cn_s3|--protocol strict --dataset toys --max-len 20 --train-windows --seed 3 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms
+tp2_toys_hstu4_s1|--protocol strict --dataset toys --max-len 20 --train-windows --seed 1 --save-ckpt --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4
+tp2_toys_hstu4_s2|--protocol strict --dataset toys --max-len 20 --train-windows --seed 2 --save-ckpt --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4
+tp2_toys_hstu4_s3|--protocol strict --dataset toys --max-len 20 --train-windows --seed 3 --save-ckpt --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4
+tp_beauty_sas2_s1|--protocol strict --dataset beauty --max-len 20 --train-windows --seed 1 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 2
+tp_beauty_sas2_s2|--protocol strict --dataset beauty --max-len 20 --train-windows --seed 2 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 2
+tp_beauty_sas2_s3|--protocol strict --dataset beauty --max-len 20 --train-windows --seed 3 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 2
+tp_beauty_sas4_s1|--protocol strict --dataset beauty --max-len 20 --train-windows --seed 1 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 4
+tp_beauty_sas4_s2|--protocol strict --dataset beauty --max-len 20 --train-windows --seed 2 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 4
+tp_beauty_sas4_s3|--protocol strict --dataset beauty --max-len 20 --train-windows --seed 3 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 4
+tp_sports_sas2_s1|--protocol strict --dataset sports --max-len 20 --train-windows --seed 1 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 2
+tp_sports_sas2_s2|--protocol strict --dataset sports --max-len 20 --train-windows --seed 2 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 2
+tp_sports_sas2_s3|--protocol strict --dataset sports --max-len 20 --train-windows --seed 3 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 2
+tp_sports_sas4_s1|--protocol strict --dataset sports --max-len 20 --train-windows --seed 1 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 4
+tp_sports_sas4_s2|--protocol strict --dataset sports --max-len 20 --train-windows --seed 2 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 4
+tp_sports_sas4_s3|--protocol strict --dataset sports --max-len 20 --train-windows --seed 3 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 4
+tp_toys_sas2_s1|--protocol strict --dataset toys --max-len 20 --train-windows --seed 1 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 2
+tp_toys_sas2_s2|--protocol strict --dataset toys --max-len 20 --train-windows --seed 2 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 2
+tp_toys_sas2_s3|--protocol strict --dataset toys --max-len 20 --train-windows --seed 3 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 2
+tp_toys_sas4_s1|--protocol strict --dataset toys --max-len 20 --train-windows --seed 1 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 4
+tp_toys_sas4_s2|--protocol strict --dataset toys --max-len 20 --train-windows --seed 2 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 4
+tp_toys_sas4_s3|--protocol strict --dataset toys --max-len 20 --train-windows --seed 3 --save-ckpt --d 256 --heads 2 --dropout 0.5 --n-layers 4

@@ -1,0 +1,12 @@
+users=22363 items=12101 interactions=198502 train_rows=22363 train_targets=128031 device=cuda
+params=1,884,560 blocks=4 loops=1
+ep   5 loss 8.0645 val HR@10 0.0529 NDCG@10 0.0261 (123s)
+ep  10 loss 7.2952 val HR@10 0.0836 NDCG@10 0.0412 (244s)
+ep  15 loss 6.7825 val HR@10 0.0961 NDCG@10 0.0479 (366s)
+ep  20 loss 6.4119 val HR@10 0.0994 NDCG@10 0.0509 (488s)
+ep  25 loss 6.1500 val HR@10 0.1024 NDCG@10 0.0522 (609s)
+ep  30 loss 5.9619 val HR@10 0.1056 NDCG@10 0.0541 (731s)
+ep  35 loss 5.8140 val HR@10 0.1040 NDCG@10 0.0538 (852s)
+ep  40 loss 5.7047 val HR@10 0.1037 NDCG@10 0.0543 (973s)
+ep  45 loss 5.6091 val HR@10 0.1042 NDCG@10 0.0548 (1095s)
+ep  50 loss 5.5286 val HR@10 0.1052 NDCG@10 0.0560 (1216s)

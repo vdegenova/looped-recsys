@@ -1,0 +1,101 @@
+# Main results: SASRec/HSTU at 1-8 layers vs looped SASRec, sparse (Amazon) and dense (MovieLens-1M) data. Tables 2-3, most figures.
+# Format: run_name|train.py arguments. Run with: experiments/run_jobs.sh experiments/jobs/main.txt [parallel jobs per GPU]
+fin_beauty_hstu1_s1|--protocol strict --seed 1 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 1 --heads 1
+fin_beauty_hstu1_s2|--protocol strict --seed 2 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 1 --heads 1
+fin_beauty_hstu1_s3|--protocol strict --seed 3 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 1 --heads 1
+fin_beauty_hstu2_s1|--protocol strict --seed 1 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 2 --heads 1
+fin_beauty_hstu2_s2|--protocol strict --seed 2 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 2 --heads 1
+fin_beauty_hstu2_s3|--protocol strict --seed 3 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 2 --heads 1
+fin_beauty_hstu4_s1|--protocol strict --seed 1 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 4 --heads 1
+fin_beauty_hstu4_s2|--protocol strict --seed 2 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 4 --heads 1
+fin_beauty_hstu4_s3|--protocol strict --seed 3 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 4 --heads 1
+fin_beauty_hstu8_s1|--protocol strict --seed 1 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 8 --heads 2
+fin_beauty_hstu8_s2|--protocol strict --seed 2 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 8 --heads 2
+fin_beauty_hstu8_s3|--protocol strict --seed 3 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 8 --heads 2
+fin_beauty_lhstu1x8_s1|--protocol strict --seed 1 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --heads 1 --n-layers 1 --loops 8 --train-loops poisson:8 --loop-cap 12 --inject concat --readout attn-final --loop-warmup 20
+fin_beauty_lhstu1x8_s2|--protocol strict --seed 2 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --heads 1 --n-layers 1 --loops 8 --train-loops poisson:8 --loop-cap 12 --inject concat --readout attn-final --loop-warmup 20
+fin_beauty_lhstu1x8_s3|--protocol strict --seed 3 --save-ckpt --dataset beauty --max-len 50 --arch hstu --no-time --d 50 --dropout 0.2 --heads 1 --n-layers 1 --loops 8 --train-loops poisson:8 --loop-cap 12 --inject concat --readout attn-final --loop-warmup 20
+fin_beauty_lsas1x4nw_s1|--protocol strict --seed 1 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final
+fin_beauty_lsas1x4nw_s2|--protocol strict --seed 2 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final
+fin_beauty_lsas1x4nw_s3|--protocol strict --seed 3 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final
+fin_beauty_sas1_s1|--protocol strict --seed 1 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 1
+fin_beauty_sas1_s2|--protocol strict --seed 2 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 1
+fin_beauty_sas1_s3|--protocol strict --seed 3 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 1
+fin_beauty_sas2_s1|--protocol strict --seed 1 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 1
+fin_beauty_sas2_s2|--protocol strict --seed 2 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 1
+fin_beauty_sas2_s3|--protocol strict --seed 3 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 1
+fin_beauty_sas4_s1|--protocol strict --seed 1 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 4 --loops 1
+fin_beauty_sas4_s2|--protocol strict --seed 2 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 4 --loops 1
+fin_beauty_sas4_s3|--protocol strict --seed 3 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 4 --loops 1
+fin_beauty_sas8_s1|--protocol strict --seed 1 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 8 --loops 1
+fin_beauty_sas8_s2|--protocol strict --seed 2 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 8 --loops 1
+fin_beauty_sas8_s3|--protocol strict --seed 3 --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 8 --loops 1
+fin_ml1m_hstu1_s1|--protocol strict --seed 1 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 1 --heads 1
+fin_ml1m_hstu1_s2|--protocol strict --seed 2 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 1 --heads 1
+fin_ml1m_hstu1_s3|--protocol strict --seed 3 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 1 --heads 1
+fin_ml1m_hstu2_s1|--protocol strict --seed 1 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 2 --heads 1
+fin_ml1m_hstu2_s2|--protocol strict --seed 2 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 2 --heads 1
+fin_ml1m_hstu2_s3|--protocol strict --seed 3 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 2 --heads 1
+fin_ml1m_hstu4_s1|--protocol strict --seed 1 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 4 --heads 1
+fin_ml1m_hstu4_s2|--protocol strict --seed 2 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 4 --heads 1
+fin_ml1m_hstu4_s3|--protocol strict --seed 3 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 4 --heads 1
+fin_ml1m_hstu8_s1|--protocol strict --seed 1 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 8 --heads 2
+fin_ml1m_hstu8_s2|--protocol strict --seed 2 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 8 --heads 2
+fin_ml1m_hstu8_s3|--protocol strict --seed 3 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --n-layers 8 --heads 2
+fin_ml1m_lhstu1x8_s1|--protocol strict --seed 1 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --heads 1 --n-layers 1 --loops 8 --train-loops poisson:8 --loop-cap 12 --inject concat --readout attn-final --loop-warmup 20
+fin_ml1m_lhstu1x8_s2|--protocol strict --seed 2 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --heads 1 --n-layers 1 --loops 8 --train-loops poisson:8 --loop-cap 12 --inject concat --readout attn-final --loop-warmup 20
+fin_ml1m_lhstu1x8_s3|--protocol strict --seed 3 --save-ckpt --arch hstu --no-time --d 50 --dropout 0.2 --heads 1 --n-layers 1 --loops 8 --train-loops poisson:8 --loop-cap 12 --inject concat --readout attn-final --loop-warmup 20
+fin_ml1m_lsas1x4nw_s1|--protocol strict --seed 1 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final
+fin_ml1m_lsas1x4nw_s2|--protocol strict --seed 2 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final
+fin_ml1m_lsas1x4nw_s3|--protocol strict --seed 3 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final
+fin_ml1m_sas1_s1|--protocol strict --seed 1 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 1
+fin_ml1m_sas1_s2|--protocol strict --seed 2 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 1
+fin_ml1m_sas1_s3|--protocol strict --seed 3 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 1
+fin_ml1m_sas2_s1|--protocol strict --seed 1 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 2 --loops 1
+fin_ml1m_sas2_s2|--protocol strict --seed 2 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 2 --loops 1
+fin_ml1m_sas2_s3|--protocol strict --seed 3 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 2 --loops 1
+fin_ml1m_sas4_s1|--protocol strict --seed 1 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 4 --loops 1
+fin_ml1m_sas4_s2|--protocol strict --seed 2 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 4 --loops 1
+fin_ml1m_sas4_s3|--protocol strict --seed 3 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 4 --loops 1
+fin_ml1m_sas8_s1|--protocol strict --seed 1 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 8 --loops 1
+fin_ml1m_sas8_s2|--protocol strict --seed 2 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 8 --loops 1
+fin_ml1m_sas8_s3|--protocol strict --seed 3 --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 8 --loops 1
+fix_beauty_cn_s1|--protocol strict --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 1 --readout attn-final --carry-norm rms
+fix_beauty_cn_s2|--protocol strict --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 2 --readout attn-final --carry-norm rms
+fix_beauty_cn_s3|--protocol strict --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 3 --readout attn-final --carry-norm rms
+fix_beauty_cnaux_s1|--protocol strict --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 1 --readout attn-final --carry-norm rms --loop-aux 0.3
+fix_beauty_cnaux_s2|--protocol strict --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 2 --readout attn-final --carry-norm rms --loop-aux 0.3
+fix_beauty_cnaux_s3|--protocol strict --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 3 --readout attn-final --carry-norm rms --loop-aux 0.3
+fix_beauty_last_s1|--protocol strict --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 1 --readout last
+fix_beauty_last_s2|--protocol strict --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 2 --readout last
+fix_beauty_last_s3|--protocol strict --save-ckpt --dataset beauty --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 3 --readout last
+fix_ml1m_cn_s1|--protocol strict --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 1 --readout attn-final --carry-norm rms
+fix_ml1m_cn_s2|--protocol strict --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 2 --readout attn-final --carry-norm rms
+fix_ml1m_cn_s3|--protocol strict --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 3 --readout attn-final --carry-norm rms
+fix_ml1m_cnaux_s1|--protocol strict --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 1 --readout attn-final --carry-norm rms --loop-aux 0.3
+fix_ml1m_cnaux_s2|--protocol strict --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 2 --readout attn-final --carry-norm rms --loop-aux 0.3
+fix_ml1m_cnaux_s3|--protocol strict --save-ckpt --d 128 --heads 2 --dropout 0.2 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --seed 3 --readout attn-final --carry-norm rms --loop-aux 0.3
+sp_sports_cn_s1|--protocol strict --save-ckpt --dataset sports --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms --seed 1
+sp_sports_cn_s2|--protocol strict --save-ckpt --dataset sports --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms --seed 2
+sp_sports_cn_s3|--protocol strict --save-ckpt --dataset sports --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms --seed 3
+sp_sports_hstu4_s1|--protocol strict --save-ckpt --dataset sports --max-len 50 --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4 --seed 1
+sp_sports_hstu4_s2|--protocol strict --save-ckpt --dataset sports --max-len 50 --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4 --seed 2
+sp_sports_hstu4_s3|--protocol strict --save-ckpt --dataset sports --max-len 50 --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4 --seed 3
+sp_sports_sas2_s1|--protocol strict --save-ckpt --dataset sports --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 1 --seed 1
+sp_sports_sas2_s2|--protocol strict --save-ckpt --dataset sports --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 1 --seed 2
+sp_sports_sas2_s3|--protocol strict --save-ckpt --dataset sports --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 1 --seed 3
+sp_sports_sas4_s1|--protocol strict --save-ckpt --dataset sports --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 4 --loops 1 --seed 1
+sp_sports_sas4_s2|--protocol strict --save-ckpt --dataset sports --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 4 --loops 1 --seed 2
+sp_sports_sas4_s3|--protocol strict --save-ckpt --dataset sports --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 4 --loops 1 --seed 3
+sp_toys_cn_s1|--protocol strict --save-ckpt --dataset toys --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms --seed 1
+sp_toys_cn_s2|--protocol strict --save-ckpt --dataset toys --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms --seed 2
+sp_toys_cn_s3|--protocol strict --save-ckpt --dataset toys --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 1 --loops 4 --train-loops poisson:4 --loop-cap 8 --inject concat --readout attn-final --carry-norm rms --seed 3
+sp_toys_hstu4_s1|--protocol strict --save-ckpt --dataset toys --max-len 50 --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4 --seed 1
+sp_toys_hstu4_s2|--protocol strict --save-ckpt --dataset toys --max-len 50 --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4 --seed 2
+sp_toys_hstu4_s3|--protocol strict --save-ckpt --dataset toys --max-len 50 --d 256 --heads 2 --dropout 0.5 --arch hstu --n-layers 4 --seed 3
+sp_toys_sas2_s1|--protocol strict --save-ckpt --dataset toys --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 1 --seed 1
+sp_toys_sas2_s2|--protocol strict --save-ckpt --dataset toys --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 1 --seed 2
+sp_toys_sas2_s3|--protocol strict --save-ckpt --dataset toys --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 2 --loops 1 --seed 3
+sp_toys_sas4_s1|--protocol strict --save-ckpt --dataset toys --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 4 --loops 1 --seed 1
+sp_toys_sas4_s2|--protocol strict --save-ckpt --dataset toys --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 4 --loops 1 --seed 2
+sp_toys_sas4_s3|--protocol strict --save-ckpt --dataset toys --max-len 50 --d 256 --heads 2 --dropout 0.5 --n-layers 4 --loops 1 --seed 3
