@@ -1,7 +1,7 @@
 """Explainer diagrams: depth vs loops (depth_vs_loops.png) and what a MoLT-style loop's attention can read
 (molt_attention.png).
 
-    uv run --group analysis python analysis/diagrams/explainers.py   # -> docs/img/diagrams/
+    uv run python analysis/diagrams/explainers.py   # -> docs/img/diagrams/
 """
 from pathlib import Path
 

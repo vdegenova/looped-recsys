@@ -1,6 +1,6 @@
 """Diagram of the carry-norm looped SASRec (model B), Attention-Is-All-You-Need style.
 Clean layout: every label sits clear of lines; the blog caption carries the explanation.
-    uv run --group analysis python analysis/diagrams/carry_norm.py   # -> docs/img/diagrams/carry_norm.png
+    uv run python analysis/diagrams/carry_norm.py   # -> docs/img/diagrams/carry_norm.png
 """
 from pathlib import Path
 import matplotlib; matplotlib.use("Agg")

@@ -6,6 +6,25 @@ SASRec, tuned HSTU and five published semantic-ID models on the standard Amazon 
 
 Write-up: *link coming*
 
+## Play with it using your coding agent
+
+Paste this into Claude Code, Codex, Cursor or whatever coding agent you use:
+
+```text
+Clone https://github.com/vdegenova/looped-recsys and follow its AGENTS.md. Set it up, run the tests, rebuild
+the results from the shipped runs, then train a small looped model for a couple of epochs and walk me through
+what the looping does. After that, suggest a few experiments we could try next.
+```
+
+The repo is set up for that: [AGENTS.md](AGENTS.md) tells the agent how to work here and what not to break, every
+experiment is one line in `experiments/jobs/`, and `make` covers the common tasks. Prefer to drive it yourself?
+
+```bash
+make setup test results   # install, run the tests, rebuild every table and figure from results/ (no GPU)
+make smoke                # train a looped model for 2 epochs on Amazon Beauty (about a minute)
+make help                 # everything else
+```
+
 ![Test NDCG@10 under TIGER's evaluation setup: published semantic-ID models, tuned SASRec and HSTU, and the looped model](docs/img/results/sota.png)
 
 ## Results in brief
@@ -72,7 +91,7 @@ better (per-user paired bootstrap, 95%) in 3 † / 2 ‡ / 1 ° of 3 seeds.
 Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). Datasets download on first use into `data/`.
 
 ```bash
-uv sync --all-groups
+uv sync
 uv run pytest                                   # fast CPU checks of every model variant
 
 # 2-layer SASRec on Amazon Beauty

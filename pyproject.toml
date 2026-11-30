@@ -28,3 +28,6 @@ line-length = 120
 [tool.ruff.lint]
 select = ["E", "F", "W"]
 ignore = ["E501", "E701", "E702", "E731"]
+
+[tool.uv]
+default-groups = ["analysis", "dev"]

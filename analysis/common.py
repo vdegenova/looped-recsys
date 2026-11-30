@@ -3,7 +3,7 @@
 By default every script reads the results shipped in results/runs (so figures and tables rebuild without training).
 Point LREC_RESULTS at your own runs/ directory to rebuild them from a fresh replication:
 
-    LREC_RESULTS=runs uv run --group analysis python analysis/tables.py
+    LREC_RESULTS=runs uv run python analysis/tables.py
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """Fast CPU checks on random data: every model variant used in the write-up builds, trains a step and serves at any
-loop count. Run with: uv run --group dev pytest"""
+loop count. Run with: uv run pytest"""
 
 from argparse import Namespace
 

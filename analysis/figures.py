@@ -1,6 +1,6 @@
 """Results figures from the write-up -> docs/img/results/*.png.
 
-    uv run --group analysis python analysis/figures.py
+    uv run python analysis/figures.py
 
 sota.png        test NDCG@10 under TIGER's setup: published semantic-ID models vs our tuned baselines vs looped
 vs_sasrec.png   looped model and tuned HSTU relative to the best separately trained SASRec, per dataset
